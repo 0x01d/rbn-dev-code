@@ -1,0 +1,40 @@
+[package]
+name = "rbn-dev"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+wasm-bindgen = "0.2.100"
+matchit = "0.8"
+web-sys = { version = "0.3.77", features = [
+    "Window",
+    "Navigator",
+    "Response",
+    "History",
+    "Location",
+    "EventListener",
+    "Event",
+    "PopStateEvent",
+    "console",
+    "Document",
+    "Element",
+    "HtmlElement",
+    "Request",
+    "RequestInit",
+    "RequestMode",
+    "Response",
+    "Headers",
+]}
+ratatui = { version = "0.29.0", default-features = false, features = ["unstable-widget-ref"] }
+ratzilla = { git = "https://github.com/junkdog/ratzilla.git", branch="mouse-grid-coords" }
+console_error_panic_hook = "0.1.7"
+flume = "0.11.1"
+gloo = { version = "0.11.0", default-features = false, features = ["events"] }
+web-time = "1.0"
+
+[profile.release]
+opt-level = "z"         # Optimize for size
+lto = "fat"             # Link-time optimization
+codegen-units = 1       # Single codegen unit
+panic = "abort"         # Reduce panic handling code
+strip = true            # Strip symbols
